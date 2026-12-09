@@ -10,6 +10,38 @@
   box-sizing: border-box;
 }
 
-h1 {
-  font-family: ProFont;
+body {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  border: 2px solid blue;
+
+  flex: 1;
+  padding: 2vw 2vh;
+
+  position: relative;
+}
+
+.sidebar > span {
+  position: absolute;
+  padding: 0.5vw;
+  top: 0;
+  right: 0;
+}
+
+.project-div {
+  border: 2px solid green;
+  flex: 4;
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.inactive {
+  color: grey;
+  text-decoration: line-through;
 }
