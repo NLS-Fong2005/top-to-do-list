@@ -134,3 +134,8 @@ textarea {
 .button-group > button {
   padding: .5vh 1vw;
 }
+
+.checkbox-group {
+  display: flex;
+  gap: .5vw;
+}

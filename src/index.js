@@ -77,6 +77,22 @@ class Index {
         form.appendChild(dateLabel);
         form.appendChild(dateInput);
 
+        const checkbox = document.createElement("input");
+        checkbox.setAttribute("type", "checkbox");
+        checkbox.id = "completed";
+        checkbox.name = "completed";
+        checkbox.value = true;
+
+        const checkboxLabel = document.createElement("label");
+        checkboxLabel.setAttribute("for", "completed")
+        checkboxLabel.textContent = "ToDo Completed"
+
+        const checkboxGroup = document.createElement("div");
+        checkboxGroup.classList.add("checkbox-group");
+        checkboxGroup.appendChild(checkbox);
+        checkboxGroup.appendChild(checkboxLabel);
+        form.appendChild(checkboxGroup)
+
         // Button Group
         const buttonGroup = document.createElement("div");
         buttonGroup.classList.add("button-group");
@@ -123,12 +139,12 @@ class Index {
         projectDiv.appendChild(subHeading);
 
         // Add To Do Button
-        const addBtn = document.createElement("button");
-        addBtn.classList.add("clickable");
-        addBtn.setAttribute("command", "show-modal");
-        addBtn.setAttribute("commandfor", "to-do-creator");
-        addBtn.textContent = "Add To Do";
-        projectDiv.appendChild(addBtn);
+        const addButton = document.createElement("button");
+        addButton.classList.add("clickable");
+        addButton.setAttribute("command", "show-modal");
+        addButton.setAttribute("commandfor", "to-do-creator");
+        addButton.textContent = "Add To Do";
+        projectDiv.appendChild(addButton);
 
         const dialog = this.createToDoForm();
         projectDiv.appendChild(dialog);
