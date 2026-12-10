@@ -1,31 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>To Do List</title>
-</head>
-<body>
-  <div class="sidebar">
-    <span class="material-icons-outlined clickable">
-      arrow_back_ios
-    </span>
-    <h2 class="clickable">Project One</h2>
-    <h2 class="clickable">Project Two</h2>
-    <button class="clickable">Create New Project</button>
-  </div>
-  <div class="project-div">
-    <h1>To Do List</h1>
-
-    <div class="list-div">
-      <p class="clickable">> To Do One</p>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+  </head>
+  <body>
+    <div class="sidebar">
+      <span class="material-icons-outlined clickable">
+        arrow_back_ios
+      </span>
+      <h2 class="clickable">Project One</h2>
+      <h2 class="clickable">Project Two</h2>
+      <button class="clickable">Create New Project</button>
     </div>
+    <div class="project-div">
+      <h1>To Do List</h1>
 
-    <div class="list-div inactive">
-      <p class="clickable">> To Do Three</p>
+      <div class="list-div">
+        <p class="clickable">> To Do One</p>
+      </div>
+
+      <div class="list-div inactive">
+        <p class="clickable">> To Do Three</p>
+      </div>
+
+      <button class="clickable" command="show-modal" commandfor="to-do-creator">Add To Do</button>
+      <dialog id="to-do-creator">
+        <div>
+          <form action="" method="dialog" name="to-do-creator">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" required>
+            
+            <label for="description">Description</label>
+            <textarea name="description" id="description" rows="3"></textarea>
+
+            <label for="priority">Priority</label>
+            <select name="priority" id="priority">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+
+            <label for="due-date">Due Date</label>
+            <input type="date" name="due-date" id="due-date">
+
+            <div class="button-group">
+              <button class="clickable" value="save">Create</button>
+              <button class="clickable" value="cancel" formnovalidate>Cancel</button>
+            </div>
+          </form>
+        </div>
+      </dialog>
     </div>
-
-    <button class="clickable">Add To Do</button>
-  </div>
-</body>
+  </body>
 </html>

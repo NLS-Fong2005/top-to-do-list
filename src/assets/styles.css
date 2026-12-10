@@ -27,6 +27,11 @@ body {
   display: flex;
 }
 
+button {
+  border: 0;
+  border-radius: 9999px;
+}
+
 button:hover {
   filter: brightness(85%);
 }
@@ -55,8 +60,6 @@ button:hover {
 
 .sidebar > button {
   margin-top: 2vh;
-  border: 0;
-  border-radius: 9999px;
   padding: .25vh 1vw;
 }
 
@@ -83,4 +86,42 @@ button:hover {
   border-radius: 9999px;
   padding: 1vh 1vw;
   border: 0;
+}
+
+/* Dialog Styling */
+dialog {
+  margin: auto;
+}
+
+dialog > div {
+  height: fit-content;
+  width: 45vw;
+  padding: 2vw;
+}
+
+form {
+  display: flex;
+  flex-flow: column wrap;
+}
+
+form > * {
+  margin-bottom: 2vh;
+}
+
+label {
+  margin-bottom: .1vh;
+}
+
+textarea {
+  padding: 1vh 1vw;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+}
+
+.button-group > button {
+  padding: .5vh 1vw;
 }
