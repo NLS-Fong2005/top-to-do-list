@@ -159,6 +159,8 @@ class Index {
     }
 
     setHome() {
+        sidebar.createSidebar();
+        this.bodyElement.appendChild(sidebar.sidebarDiv);
         this.initialiseProjectDiv();
         this.bodyElement.appendChild(this.projectDiv);
     } 

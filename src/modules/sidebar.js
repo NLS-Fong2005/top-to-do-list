@@ -18,6 +18,8 @@ class Sidebar {
         addButton.classList.add("clickable");
         addButton.textContent = "Create New Project";
         this.sidebarDiv.appendChild(addButton);
+        this.sidebarDiv.classList.add("sidebar");
+        this.sidebarDiv.classList.add("hidden");
     }
 
     showSidebar(iconSpan) {
@@ -25,6 +27,7 @@ class Sidebar {
         newIcon.classList.add("hidden");
 
         iconSpan.replaceWith(newIcon);
+        this.sidebarDiv.classList.remove("hidden");
     }
 
     hideSidebar() {
