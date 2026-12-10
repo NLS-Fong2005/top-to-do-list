@@ -11,6 +11,7 @@
   src: url('./fonts/ProFontWindowsNerdFontMono-Regular.ttf') format("ttf");
 }
 
+/* Core Styling */
 * {
   margin: 0;
   padding: 0;
@@ -26,10 +27,15 @@ body {
   display: flex;
 }
 
+button:hover {
+  filter: brightness(85%);
+}
+
 .clickable:hover {
   cursor: pointer;
 }
 
+/* Sidebar Styling */
 .sidebar {
   background-color: var(--sidebar-bg-colour);
 
@@ -54,10 +60,6 @@ body {
   padding: .25vh 1vw;
 }
 
-.sidebar > button:hover {
-  filter: brightness(85%);
-}
-
 .project-div {
   flex: 4;
   display: flex;
@@ -66,23 +68,19 @@ body {
   align-items: center;
 }
 
-.list-div {
-  border: 2px solid black;
-}
-
+/* List Styling */
 .inactive > *{
   color: var(--inactive-text-colour);
   margin-top: 1vh;
 }
 
-.list-div-item {
-  display: flex;
-}
-
-.list-div-item > span {
-  justify-self: center;
-}
-
 .inactive > p {
   text-decoration: line-through;
+}
+
+.project-div > button {
+  margin-top: 2vh;
+  border-radius: 9999px;
+  padding: 1vh 1vw;
+  border: 0;
 }
