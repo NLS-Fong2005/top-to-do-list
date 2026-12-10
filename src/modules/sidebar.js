@@ -2,9 +2,7 @@ import { Project } from "./projects.js";
 class Sidebar {
     constructor() {
         this.sidebarDiv = document.createElement("div");
-        this.projectList = [];
-
-        this.createNewProject();
+        this._projectList = [];
     }
 
     createSidebar() {
@@ -14,9 +12,7 @@ class Sidebar {
         iconSpan.addEventListener("click", () => this.hideSidebar());
         this.sidebarDiv.appendChild(iconSpan);
 
-        this.projectList.forEach(
-            (project) => this.appendNewProjectToSidebar(project)
-        );
+        this.createNewProject();
 
         const addButton = document.createElement("button");
         addButton.classList.add("clickable");
@@ -44,16 +40,23 @@ class Sidebar {
         const projectTitle = document.createElement("h2");
         projectTitle.classList.add("clickable");
         projectTitle.textContent = project.projectTitle;
-        this.sidebarDiv.appendChild(projectTitle);
+
+        if (this.sidebarDiv.children[1]?.tagName.toLowerCase() !== "h2") {
+            this.sidebarDiv.appendChild(projectTitle);
+        } else {
+            const targetProject = Array.from(this.sidebarDiv.children).at(-2);
+            targetProject?.after(projectTitle);
+        }
     }
 
     createNewProject() {
-        let newProject = new Project(this.projectList.length + 1);
+        let newProject = new Project(this._projectList.length + 1);
         console.log(newProject.id);
         console.log(newProject.projectTitle);
         console.log(newProject.toDoList);
 
-        this.projectList.push(newProject);
+        this._projectList.push(newProject);
+        this.appendNewProjectToSidebar(newProject);
     }
 } 
 
