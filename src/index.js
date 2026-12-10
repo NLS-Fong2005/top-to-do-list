@@ -1,10 +1,12 @@
 import "./assets/styles.css"
+import { sidebar } from "./modules/sidebar.js";
 import 'material-icons/iconfont/material-icons.css';
 
 class Index {
     constructor() {
         this.bodyElement = document.querySelector("body");
         this.projectDiv;
+        this.openSidebarIcon;
     }
 
     createToDoForm() {
@@ -118,16 +120,20 @@ class Index {
         return dialog;
     }
 
+    createOpenSidebarIcon() {
+        this.openSidebarIcon = document.createElement("span");
+        this.openSidebarIcon.classList.add("material-icons-outlined", "clickable");
+        this.openSidebarIcon.textContent = "arrow_forward_ios";
+        this.openSidebarIcon.addEventListener('click', () => sidebar.showSidebar(this.openSidebarIcon));
+    }
+
     initialiseProjectDiv() {
         const projectDiv = document.createElement("div");
         projectDiv.classList.add("project-div");
 
         // Icon
-        const iconSpan = document.createElement("span");
-        iconSpan.classList.add("material-icons-outlined", "clickable");
-        iconSpan.textContent = "arrow_forward_ios";
-        iconSpan.addEventListener('click', () => console.log("Open Sidebar"));
-        projectDiv.appendChild(iconSpan);
+        this.createOpenSidebarIcon();
+        projectDiv.appendChild(this.openSidebarIcon);
 
         // Heading
         const heading = document.createElement("h1");

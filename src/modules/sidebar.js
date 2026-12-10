@@ -20,8 +20,11 @@ class Sidebar {
         this.sidebarDiv.appendChild(addButton);
     }
 
-    showSidebar() {
-        
+    showSidebar(iconSpan) {
+        const newIcon = iconSpan;
+        newIcon.classList.add("hidden");
+
+        iconSpan.replaceWith(newIcon);
     }
 
     hideSidebar() {
