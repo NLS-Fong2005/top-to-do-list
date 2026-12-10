@@ -1,8 +1,9 @@
 /* Cool Cyan */
 :root {
-  --bg-colour: #4f6179;
-  --sidebar-bg-colour: #6b8296;
-  --inactive-text-colour: #d4dfe6; 
+  --bg-colour: #ffffff;
+  --sidebar-bg-colour: #ffffff;
+  --text-colour: #111111;
+  --inactive-text-colour: #d5d8dc;
 }
 
 @font-face {
@@ -36,6 +37,7 @@ body {
   padding: 2vh 2vw;
 
   position: relative;
+  border-right: 5px solid var(--text-colour);
 }
 
 .sidebar > span {
@@ -68,7 +70,7 @@ body {
   border: 2px solid black;
 }
 
-.inactive {
+.inactive > *{
   color: var(--inactive-text-colour);
   margin-top: 1vh;
 }
@@ -81,6 +83,6 @@ body {
   justify-self: center;
 }
 
-.inactive > .list-div-item > p {
+.inactive > p {
   text-decoration: line-through;
 }
