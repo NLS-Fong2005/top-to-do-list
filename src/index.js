@@ -124,7 +124,8 @@ class Index {
         this.openSidebarIcon = document.createElement("span");
         this.openSidebarIcon.classList.add("material-icons-outlined", "clickable");
         this.openSidebarIcon.textContent = "arrow_forward_ios";
-        this.openSidebarIcon.addEventListener('click', () => sidebar.showSidebar(this.openSidebarIcon));
+        this.openSidebarIcon.id = "open-sideboard-icon"
+        this.openSidebarIcon.addEventListener('click', () => sidebar.showSidebar());
     }
 
     initialiseProjectDiv() {
@@ -161,6 +162,7 @@ class Index {
     setHome() {
         sidebar.createSidebar();
         this.bodyElement.appendChild(sidebar.sidebarDiv);
+
         this.initialiseProjectDiv();
         this.bodyElement.appendChild(this.projectDiv);
     } 

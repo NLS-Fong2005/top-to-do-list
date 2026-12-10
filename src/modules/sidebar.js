@@ -7,6 +7,7 @@ class Sidebar {
         const iconSpan = document.createElement("span");
         iconSpan.classList.add("material-icons-outlined", "clickable");
         iconSpan.textContent = "arrow_back_ios";
+        iconSpan.addEventListener("click", () => this.hideSidebar());
         this.sidebarDiv.appendChild(iconSpan);
 
         const projectTitle = document.createElement("h2");
@@ -22,16 +23,17 @@ class Sidebar {
         this.sidebarDiv.classList.add("hidden");
     }
 
-    showSidebar(iconSpan) {
-        const newIcon = iconSpan;
-        newIcon.classList.add("hidden");
+    showSidebar() {
+        const openSidebarIcon = document.getElementById("open-sideboard-icon");
+        openSidebarIcon.classList.add("hidden");
 
-        iconSpan.replaceWith(newIcon);
         this.sidebarDiv.classList.remove("hidden");
     }
 
     hideSidebar() {
-
+        this.sidebarDiv.classList.add("hidden");
+        const openSidebarIcon = document.getElementById("open-sideboard-icon");
+        openSidebarIcon.classList.remove("hidden");
     }
 } 
 
