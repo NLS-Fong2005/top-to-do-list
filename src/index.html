@@ -7,23 +7,41 @@
 </head>
 <body>
   <div class="sidebar">
-    <span class="material-icons-outlined">
+    <span class="material-icons-outlined clickable">
       arrow_back_ios
     </span>
-    <h2>Project One</h2>
-    <h2>Project Two</h2>
+    <h2 class="clickable">Project One</h2>
+    <h2 class="clickable">Project Two</h2>
+    <button>Create New Project</button>
   </div>
   <div class="project-div">
     <h1>To Do List</h1>
     <div class="list-div active">
-      <p>> Todo One</p>
-      <p>> Todo Two</p>
-      <p>> Todo Three</p>
+      <div class="list-div-item clickable">
+        <p>> To Do One</p>
+        <span class="material-icons-outlined">
+          keyboard_arrow_down
+        </span>
+      </div>
+      <div class="list-div-item clickable">
+        <p>> To Do Two</p>
+        <span class="material-icons-outlined">
+          keyboard_arrow_down
+        </span>
+      </div>
+      <div class="list-div-item clickable">
+        <p>> To Do Three</p>
+        <span class="material-icons-outlined">
+          keyboard_arrow_down
+        </span>
+      </div>
     </div>
     <div class="list-div inactive">
-      <div>
+      <div class="list-div-item clickable">
         <p>> To Do Three</p>
-        <div></div>
+        <span class="material-icons-outlined">
+          keyboard_arrow_down
+        </span>
       </div>
     </div>
   </div>
