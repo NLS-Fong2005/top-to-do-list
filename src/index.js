@@ -129,6 +129,8 @@ class Index {
     }
 
     initialiseProjectDiv() {
+        var project = sidebar.projectList[0];
+
         const projectDiv = document.createElement("div");
         projectDiv.classList.add("project-div");
 
@@ -142,7 +144,7 @@ class Index {
         projectDiv.appendChild(heading);
 
         const subHeading = document.createElement("h2");
-        subHeading.textContent = "Project 1";
+        subHeading.textContent = project.projectTitle;
         projectDiv.appendChild(subHeading);
 
         // Add To Do Button
@@ -154,6 +156,7 @@ class Index {
         projectDiv.appendChild(addButton);
 
         const dialog = this.createToDoForm();
+        dialog.addEventListener('close', () => project.createToDo(dialog))
         projectDiv.appendChild(dialog);
 
         this.projectDiv = projectDiv;

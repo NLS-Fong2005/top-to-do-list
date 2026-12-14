@@ -5,6 +5,10 @@ class Sidebar {
         this._projectList = [];
     }
 
+    get projectList() {
+        return this._projectList;
+    }
+
     createSidebar() {
         const iconSpan = document.createElement("span");
         iconSpan.classList.add("material-icons-outlined", "clickable");
