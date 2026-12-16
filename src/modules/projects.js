@@ -21,14 +21,14 @@ export class Project {
             let description = document.forms['to-do-creator']['description'].value;
             let priority = document.forms['to-do-creator']['priority'].value;
             let dueDate = document.forms['to-do-creator']['due-date'].value;
-            let completed = document.forms['to-do-creator']['completed'].value;
+            let completed = document.forms['to-do-creator']['completed'].checked;
 
             let toDo = new ToDo(
                 title=title,
                 description=description,
                 priority=priority,
                 dueDate=dueDate,
-                completed=completed
+                completed=completed,
             )
 
             this._toDoList.push(toDo);
@@ -42,19 +42,18 @@ export class Project {
         const toDoListDiv = document.querySelector(".to-do-list");
         toDoListDiv.replaceChildren();
 
-        const completedToDoListDiv = document.querySelector(".to-do-list, .completed");
+        const completedToDoListDiv = document.querySelector(".to-do-list.completed");
         completedToDoListDiv.replaceChildren();
         
         this._toDoList.forEach((toDoObject) => {
             const toDoListItem = this.createToDoDiv(toDoObject);
-            if (!toDoObject.completed) {
-                toDoListDiv.appendChild(toDoListItem);
-            }
-            else {
+            if (toDoObject.completed) {
                 completedToDoListDiv.appendChild(toDoListItem);
             }
-
-        })    
+            else {
+                toDoListDiv.appendChild(toDoListItem);
+            }
+        })
 
     }
 
@@ -65,6 +64,7 @@ export class Project {
         const para = document.createElement("p");
         para.classList.add("clickable");
         para.textContent = `> ${toDoObject.title}`;
+        para.addEventListener("click", () => toDoObject.viewToDo());
 
         const span = document.createElement("span");
         span.classList.add("material-icons-outlined", "clickable");

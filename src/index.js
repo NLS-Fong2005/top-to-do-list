@@ -86,7 +86,6 @@ class Index {
         checkbox.setAttribute("type", "checkbox");
         checkbox.id = "completed";
         checkbox.name = "completed";
-        checkbox.value = true;
 
         const checkboxLabel = document.createElement("label");
         checkboxLabel.setAttribute("for", "completed")
@@ -156,7 +155,7 @@ class Index {
         projectDiv.appendChild(toDoDiv);
 
         const completedToDoDiv = document.createElement("div");
-        toDoDiv.classList.add("to-do-list", "completed");
+        completedToDoDiv.classList.add("to-do-list", "completed");
         projectDiv.appendChild(completedToDoDiv);
 
         // Add To Do Button
