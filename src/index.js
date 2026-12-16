@@ -1,11 +1,14 @@
 import "./assets/styles.css"
-import { sidebar } from "./modules/sidebar.js";
+import { Sidebar } from "./modules/sidebar.js";
 import 'material-icons/iconfont/material-icons.css';
 
 class Index {
     constructor() {
         this.bodyElement = document.querySelector("body");
+        this.projectList = [];
         this.projectDiv;
+
+        this.sidebar = new Sidebar(this.projectList);
         this.openSidebarIcon;
     }
 
@@ -125,11 +128,11 @@ class Index {
         this.openSidebarIcon.classList.add("material-icons-outlined", "clickable");
         this.openSidebarIcon.textContent = "arrow_forward_ios";
         this.openSidebarIcon.id = "open-sideboard-icon"
-        this.openSidebarIcon.addEventListener('click', () => sidebar.showSidebar());
+        this.openSidebarIcon.addEventListener('click', () => this.sidebar.showSidebar());
     }
 
     initialiseProjectDiv() {
-        var project = sidebar.projectList[0];
+        var project = this.projectList[0];
 
         const projectDiv = document.createElement("div");
         projectDiv.classList.add("project-div");
@@ -145,10 +148,12 @@ class Index {
 
         const subHeading = document.createElement("h2");
         subHeading.textContent = project.projectTitle;
+        subHeading.id = "project-title";
         projectDiv.appendChild(subHeading);
 
         const toDoDiv = document.createElement("div");
         toDoDiv.classList.add("to-do-list");
+        toDoDiv.id = "to-do-list";
         projectDiv.appendChild(toDoDiv);
 
         // Add To Do Button
@@ -160,15 +165,15 @@ class Index {
         projectDiv.appendChild(addButton);
 
         const dialog = this.createToDoForm();
-        dialog.addEventListener('close', () => project.createToDo(dialog))
+        dialog.addEventListener('close', () => (this.sidebar.currentProject ?? project).createToDo(dialog));
         projectDiv.appendChild(dialog);
 
         this.projectDiv = projectDiv;
     }
 
     setHome() {
-        sidebar.createSidebar();
-        this.bodyElement.appendChild(sidebar.sidebarDiv);
+        this.sidebar.createSidebar();
+        this.bodyElement.appendChild(this.sidebar.sidebarDiv);
 
         this.initialiseProjectDiv();
         this.bodyElement.appendChild(this.projectDiv);

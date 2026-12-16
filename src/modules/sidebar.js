@@ -1,12 +1,10 @@
 import { Project } from "./projects.js";
-class Sidebar {
-    constructor() {
-        this.sidebarDiv = document.createElement("div");
-        this._projectList = [];
-    }
 
-    get projectList() {
-        return this._projectList;
+export class Sidebar {
+    constructor(projectList) {
+        this.sidebarDiv = document.createElement("div");
+        this._projectList = projectList;
+        this.currentProject = this._projectList[0];
     }
 
     createSidebar() {
@@ -44,6 +42,7 @@ class Sidebar {
         const projectTitle = document.createElement("h2");
         projectTitle.classList.add("clickable");
         projectTitle.textContent = project.projectTitle;
+        projectTitle.addEventListener("click", () => this.changeToProject(project));
 
         if (this.sidebarDiv.children[1]?.tagName.toLowerCase() !== "h2") {
             this.sidebarDiv.appendChild(projectTitle);
@@ -62,6 +61,13 @@ class Sidebar {
         this._projectList.push(newProject);
         this.appendNewProjectToSidebar(newProject);
     }
-} 
 
-export const sidebar = new Sidebar();
+    changeToProject(project) {
+        this.currentProject = project;
+
+        const subHeading = document.getElementById("project-title");
+        subHeading.textContent = project.projectTitle;
+
+        project.printToDoList();
+    }
+} 
