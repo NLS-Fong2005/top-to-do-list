@@ -41,10 +41,19 @@ export class Project {
     printToDoList() {
         const toDoListDiv = document.querySelector(".to-do-list");
         toDoListDiv.replaceChildren();
+
+        const completedToDoListDiv = document.querySelector(".to-do-list, .completed");
+        completedToDoListDiv.replaceChildren();
         
         this._toDoList.forEach((toDoObject) => {
             const toDoListItem = this.createToDoDiv(toDoObject);
-            toDoListDiv.appendChild(toDoListItem);
+            if (!toDoObject.completed) {
+                toDoListDiv.appendChild(toDoListItem);
+            }
+            else {
+                completedToDoListDiv.appendChild(toDoListItem);
+            }
+
         })    
 
     }

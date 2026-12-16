@@ -153,8 +153,11 @@ class Index {
 
         const toDoDiv = document.createElement("div");
         toDoDiv.classList.add("to-do-list");
-        toDoDiv.id = "to-do-list";
         projectDiv.appendChild(toDoDiv);
+
+        const completedToDoDiv = document.createElement("div");
+        toDoDiv.classList.add("to-do-list", "completed");
+        projectDiv.appendChild(completedToDoDiv);
 
         // Add To Do Button
         const addButton = document.createElement("button");
