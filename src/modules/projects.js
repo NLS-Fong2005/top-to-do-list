@@ -31,9 +31,42 @@ export class Project {
                 completed=completed
             )
 
-            console.log(toDo);
+            this._toDoList.push(toDo);
+            this.appendToDoListDiv();
         } 
 
         document.querySelector('form').reset();
     }
+
+    appendToDoListDiv() {
+        const toDoListDiv = document.querySelector(".to-do-list");
+        toDoListDiv.replaceChildren();
+        
+        this._toDoList.forEach((toDoObject) => {
+            const toDoListItem = this.createToDoDiv(toDoObject);
+            toDoListDiv.appendChild(toDoListItem);
+        })    
+
+    }
+
+    createToDoDiv(toDoObject) {
+        const div = document.createElement("div");
+        div.classList.add("todo-list-item");
+
+        const para = document.createElement("p");
+        para.classList.add("clickable");
+        para.textContent = `> ${toDoObject.title}`;
+
+        const span = document.createElement("span");
+        span.classList.add("material-icons-outlined", "clickable");
+        span.textContent = "delete";
+        span.addEventListener("click", () => console.log("Delete List Item"))
+
+        div.appendChild(para);
+        div.appendChild(span);
+
+        return div;
+    }
+
+    deleteToDo() {}
 }

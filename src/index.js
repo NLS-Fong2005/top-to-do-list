@@ -147,6 +147,10 @@ class Index {
         subHeading.textContent = project.projectTitle;
         projectDiv.appendChild(subHeading);
 
+        const toDoDiv = document.createElement("div");
+        toDoDiv.classList.add("to-do-list");
+        projectDiv.appendChild(toDoDiv);
+
         // Add To Do Button
         const addButton = document.createElement("button");
         addButton.classList.add("clickable");

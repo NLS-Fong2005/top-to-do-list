@@ -81,12 +81,19 @@ button:hover {
 }
 
 /* List Styling */
-.inactive > *{
+.to-do-list > * {
+  display: flex;
+  flex-flow: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.completed > * {
   color: var(--inactive-text-colour);
   margin-top: 1vh;
 }
 
-.inactive > p {
+.completed > p {
   text-decoration: line-through;
 }
 
@@ -126,7 +133,6 @@ textarea,
 select {
   padding: 1vh 1vw;
 }
-
 
 .button-group {
   display: flex;
