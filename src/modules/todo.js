@@ -52,7 +52,6 @@ export class ToDo {
         const prioritySelect = document.createElement("select");
         prioritySelect.name = "priority";
         prioritySelect.id = "priority";
-        prioritySelect.value = this.priority;
 
         const optHigh = document.createElement("option");
         optHigh.value = "high";
@@ -67,6 +66,7 @@ export class ToDo {
         prioritySelect.appendChild(optHigh);
         prioritySelect.appendChild(optMedium);
         prioritySelect.appendChild(optLow);
+        prioritySelect.value = this.priority;
         form.appendChild(priorityLabel);
         form.appendChild(prioritySelect);
 
@@ -105,7 +105,7 @@ export class ToDo {
         const createBtn = document.createElement("button");
         createBtn.classList.add("clickable");
         createBtn.value = "save";
-        createBtn.textContent = "Create";
+        createBtn.textContent = "Save";
 
         const cancelBtn = document.createElement("button");
         cancelBtn.classList.add("clickable");
@@ -123,14 +123,25 @@ export class ToDo {
         return dialog;
     }
 
-    viewToDo() {
+    viewToDo(onSave) {
         const projectDiv = document.querySelector(".project-div");
         const dialog = this.createToDoForm();
 
         projectDiv.appendChild(dialog);
 
+        dialog.addEventListener("close", () => {
+            if (dialog.returnValue === "save") {
+                const fields = dialog.querySelector("form").elements;
+                this.title = fields.title.value;
+                this.description = fields.description.value;
+                this.priority = fields.priority.value;
+                this.dueDate = fields["due-date"].value;
+                this.completed = fields.completed.checked;
+                onSave();
+            }
+            dialog.remove();
+        });
+
         dialog.showModal();
     }
-
-    editToDo() {}
 }

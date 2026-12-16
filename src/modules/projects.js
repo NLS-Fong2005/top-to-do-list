@@ -64,7 +64,7 @@ export class Project {
         const para = document.createElement("p");
         para.classList.add("clickable");
         para.textContent = `> ${toDoObject.title}`;
-        para.addEventListener("click", () => toDoObject.viewToDo());
+        para.addEventListener("click", () => toDoObject.viewToDo(() => this.printToDoList()));
 
         const span = document.createElement("span");
         span.classList.add("material-icons-outlined", "clickable");
