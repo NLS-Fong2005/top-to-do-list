@@ -1,4 +1,5 @@
 import { Project } from "./projects.js";
+import { ToDo } from "./todo.js";
 
 class Storage {
     constructor() {
@@ -29,9 +30,17 @@ class Storage {
         return;
     }
 
+    saveProject(project) {
+        const projects = this.retrieveFromLocalStorage()
+            .map(saved => saved.id === project.id ? project : saved);
+        localStorage.setItem(this.projectListKey, JSON.stringify(projects));
+    }
+
     retrieveFromLocalStorage() {
         const saved = JSON.parse(localStorage.getItem(this.projectListKey)) ?? [];
-        return saved.map(data => Object.assign(new Project(0), data));
+        return saved.map(data => Object.assign(new Project(0), data, {
+            _toDoList: data._toDoList.map(todo => Object.assign(new ToDo(), todo)),
+        }));
     }
 }
 

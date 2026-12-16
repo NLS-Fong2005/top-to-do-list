@@ -181,7 +181,9 @@ class Index {
 
         this.initialiseProjectDiv();
         this.bodyElement.appendChild(this.projectDiv);
-    } 
+
+        this.sidebar.currentProject.printToDoList();
+    }
 }
 
 const index = new Index();

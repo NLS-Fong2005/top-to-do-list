@@ -1,3 +1,4 @@
+import { storage } from "./storage.js";
 import { ToDo } from "./todo.js";
 
 export class Project {
@@ -32,6 +33,7 @@ export class Project {
             )
 
             this._toDoList.push(toDo);
+            storage.saveProject(this);
             this.printToDoList();
         } 
 
@@ -64,7 +66,10 @@ export class Project {
         const para = document.createElement("p");
         para.classList.add("clickable");
         para.textContent = `> ${toDoObject.title}`;
-        para.addEventListener("click", () => toDoObject.viewToDo(() => this.printToDoList()));
+        para.addEventListener("click", () => toDoObject.viewToDo(() => {
+            storage.saveProject(this);
+            this.printToDoList();
+        }));
 
         const span = document.createElement("span");
         span.classList.add("material-icons-outlined", "clickable");
@@ -79,6 +84,7 @@ export class Project {
 
     deleteToDo(toDoId) {
         this._toDoList = this._toDoList.filter((todo) => todo.id !== toDoId);
+        storage.saveProject(this);
         this.printToDoList();
     }
 }
