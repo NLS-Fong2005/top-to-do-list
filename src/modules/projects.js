@@ -32,13 +32,13 @@ export class Project {
             )
 
             this._toDoList.push(toDo);
-            this.appendToDoListDiv();
+            this.printToDoList();
         } 
 
         document.querySelector('form').reset();
     }
 
-    appendToDoListDiv() {
+    printToDoList() {
         const toDoListDiv = document.querySelector(".to-do-list");
         toDoListDiv.replaceChildren();
         
@@ -60,7 +60,7 @@ export class Project {
         const span = document.createElement("span");
         span.classList.add("material-icons-outlined", "clickable");
         span.textContent = "delete";
-        span.addEventListener("click", () => console.log("Delete List Item"))
+        span.addEventListener("click", () => this.deleteToDo(toDoObject.id))
 
         div.appendChild(para);
         div.appendChild(span);
@@ -68,5 +68,8 @@ export class Project {
         return div;
     }
 
-    deleteToDo() {}
+    deleteToDo(toDoId) {
+        this._toDoList = this._toDoList.filter((todo) => todo.id !== toDoId);
+        this.printToDoList();
+    }
 }
