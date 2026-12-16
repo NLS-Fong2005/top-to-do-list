@@ -1,4 +1,5 @@
 import { Project } from "./projects.js";
+import { storage } from "./storage.js";
 
 export class Sidebar {
     constructor(projectList) {
@@ -14,7 +15,11 @@ export class Sidebar {
         iconSpan.addEventListener("click", () => this.hideSidebar());
         this.sidebarDiv.appendChild(iconSpan);
 
-        this.createNewProject();
+        if (this._projectList.length === 0) {
+            this.createNewProject();
+        } else {
+            this._projectList.toReversed().forEach(savedProject => this.appendNewProjectToSidebar(savedProject));
+        }
 
         const addButton = document.createElement("button");
         addButton.classList.add("clickable");
@@ -59,6 +64,7 @@ export class Sidebar {
         console.log(newProject.toDoList);
 
         this._projectList.push(newProject);
+        storage.appendToProjectList(newProject);
         this.appendNewProjectToSidebar(newProject);
     }
 

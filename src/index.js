@@ -1,11 +1,13 @@
 import "./assets/styles.css"
-import { Sidebar } from "./modules/sidebar.js";
 import 'material-icons/iconfont/material-icons.css';
+
+import { Sidebar } from "./modules/sidebar.js";
+import { storage } from "./modules/storage.js";
 
 class Index {
     constructor() {
         this.bodyElement = document.querySelector("body");
-        this.projectList = [];
+        this.projectList = storage.retrieveFromLocalStorage();
         this.projectDiv;
 
         this.sidebar = new Sidebar(this.projectList);
